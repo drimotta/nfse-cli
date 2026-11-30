@@ -1,0 +1,23 @@
+[package]
+name = "nfse-cli"
+description = "Issues NFS-e through the Emissor Nacional from the command line, with an A3 token"
+version = "0.2.0"
+edition = "2024"
+license = "GPL-3.0-only"
+rust-version = "1.85"
+
+[[bin]]
+name = "nfse"
+path = "src/main.rs"
+
+[dependencies]
+nfse = { path = "../libnfse/nfse" }
+chrono = "0.4.45"
+clap = { version = "4.6.10", features = ["derive"] }
+env_logger = { version = "0.11.12", default-features = false, features = ["auto-color", "humantime"] }
+rpassword = "7.5.5"
+serde_json = "1.0.154"
+
+[dev-dependencies]
+nfse-testkit = { path = "../libnfse/nfse-testkit" }
+tempfile = "3.27.0"
